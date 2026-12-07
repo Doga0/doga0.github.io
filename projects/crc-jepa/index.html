@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>crc-jepa · Doğa Oytaç</title><meta name="description" content="crc-jepa compares I-JEPA and DINO self-supervised Vision Transformers with supervised ResNet50 and ViT-B/16 baselines on nine-class colorectal histopathology, with external testing on CRC-VAL-HE-7K."><link rel="canonical" href="https://doga0.github.io/projects/crc-jepa/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/sitemap-index.xml"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f5f1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141819" media="(prefers-color-scheme: dark)"><meta property="og:type" content="website"><meta property="og:site_name" content="Doğa Oytaç"><meta property="og:title" content="crc-jepa"><meta property="og:description" content="crc-jepa compares I-JEPA and DINO self-supervised Vision Transformers with supervised ResNet50 and ViT-B/16 baselines on nine-class colorectal histopathology, with external testing on CRC-VAL-HE-7K."><meta property="og:url" content="https://doga0.github.io/projects/crc-jepa/"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="crc-jepa"><meta name="twitter:description" content="crc-jepa compares I-JEPA and DINO self-supervised Vision Transformers with supervised ResNet50 and ViT-B/16 baselines on nine-class colorectal histopathology, with external testing on CRC-VAL-HE-7K."><meta name="generator" content="Astro v7.4.14"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"crc-jepa","description":"crc-jepa compares I-JEPA and DINO self-supervised Vision Transformers with supervised ResNet50 and ViT-B/16 baselines on nine-class colorectal histopathology, with external testing on CRC-VAL-HE-7K.","codeRepository":"https://github.com/Doga0/crc-jepa","programmingLanguage":"Python","license":"https://spdx.org/licenses/Apache-2.0.html","author":{"@type":"Person","name":"Doğa Oytaç","url":"https://doga0.github.io"},"url":"https://doga0.github.io/projects/crc-jepa/","keywords":"self-supervised learning, medical imaging, I-JEPA, DINO, histopathology"}</script><!-- Runs before first paint so the stored or OS theme applies without a flash. --><script>
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem('theme'); } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.DsF3fh2a.css"><style>.crumb[data-astro-cid-y2xjb3f2]{color:var(--color-text-secondary);margin-bottom:24px;font-size:14px}ol[data-astro-cid-y2xjb3f2]{flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none;display:flex}li[data-astro-cid-y2xjb3f2]+li[data-astro-cid-y2xjb3f2]:before{content:"/";color:var(--color-border);margin-right:4px}a[data-astro-cid-y2xjb3f2]:hover{color:var(--color-accent)}[data-astro-cid-y2xjb3f2][aria-current]{color:var(--color-text-primary);overflow-wrap:anywhere}ol[data-astro-cid-y2enqxn2]{margin:0;padding:0;list-style:none}a[data-astro-cid-y2enqxn2]{color:var(--color-text-secondary);padding:4px 0;font-size:15px;line-height:1.45;display:block}a[data-astro-cid-y2enqxn2]:hover{color:var(--color-accent)}.d3[data-astro-cid-y2enqxn2] a[data-astro-cid-y2enqxn2]{padding-left:14px;font-size:14px}
+.related[data-astro-cid-hwupo2ag]{border-top:1px solid var(--color-border);margin-top:44px;padding-top:28px}.related[data-astro-cid-hwupo2ag] h2[data-astro-cid-hwupo2ag]{margin:0 0 18px}.relation[data-astro-cid-hwupo2ag]+.relation[data-astro-cid-hwupo2ag]{margin-top:28px}.pipeline[data-astro-cid-hwupo2ag]{flex-direction:column;align-items:flex-start;margin:12px 0 14px;display:flex}.node[data-astro-cid-hwupo2ag]{border:1px solid var(--color-border);background:var(--color-surface);border-radius:var(--radius);min-width:280px;max-width:100%;transition:border-color var(--transition);color:inherit;flex-direction:column;gap:2px;padding:10px 14px;text-decoration:none;display:flex}a[data-astro-cid-hwupo2ag].node:hover{border-color:var(--color-accent)}.node[data-astro-cid-hwupo2ag].current{border-color:var(--color-text-primary)}.node-meta[data-astro-cid-hwupo2ag]{font:var(--text-label);color:var(--color-text-secondary);font-size:13px}.node-title[data-astro-cid-hwupo2ag]{overflow-wrap:anywhere;font-size:17px;font-weight:620}.edge[data-astro-cid-hwupo2ag]{border-left:1px solid var(--color-diagram);min-height:42px;margin-left:24px;padding:10px 0 14px 20px;position:relative}.edge[data-astro-cid-hwupo2ag]:after{content:"";border:4.5px solid #0000;border-top:7px solid var(--color-diagram);border-bottom:0;position:absolute;bottom:0;left:-5px}.edge-label[data-astro-cid-hwupo2ag]{font:var(--text-meta);color:var(--color-text-secondary)}.related[data-astro-cid-hwupo2ag] .smalllink[data-astro-cid-hwupo2ag]{text-decoration:none}.related[data-astro-cid-hwupo2ag] .smalllink[data-astro-cid-hwupo2ag]:hover{text-decoration:underline}.relation[data-astro-cid-hwupo2ag] p[data-astro-cid-hwupo2ag]{color:var(--color-text-primary);margin:0 0 6px;font-size:17px}
+.entry[data-astro-cid-5n7e6cpn]{border-top:1px solid var(--color-border);grid-template-columns:130px minmax(0,1fr);gap:16px;padding:20px 0;display:grid;position:relative}h3[data-astro-cid-5n7e6cpn]{font-size:19px}h3[data-astro-cid-5n7e6cpn] a[data-astro-cid-5n7e6cpn]:after{content:"";position:absolute;inset:0}.entry[data-astro-cid-5n7e6cpn]:hover h3[data-astro-cid-5n7e6cpn],.entry[data-astro-cid-5n7e6cpn]:focus-within h3[data-astro-cid-5n7e6cpn]{color:var(--color-accent)}p[data-astro-cid-5n7e6cpn]{margin-top:4px;font-size:15.5px}.sub[data-astro-cid-5n7e6cpn]{margin-top:6px}@media (width<=520px){.entry[data-astro-cid-5n7e6cpn]{grid-template-columns:minmax(0,1fr);gap:4px}}.list[data-astro-cid-dk32kfaq]{border-bottom:1px solid var(--color-border)}
+.detailhead[data-astro-cid-6tsnvlxu]{grid-template-columns:minmax(0,1fr);align-items:center;gap:38px;display:grid}.detailhead[data-astro-cid-6tsnvlxu].has-cover{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}h1[data-astro-cid-6tsnvlxu]{overflow-wrap:anywhere;margin:0 0 14px;font-size:clamp(38px,5vw,64px)}.lede[data-astro-cid-6tsnvlxu]{max-width:720px;font-size:20px;line-height:1.6}.detailhead[data-astro-cid-6tsnvlxu] .figure{margin:0}@media (width<=800px){.detailhead[data-astro-cid-6tsnvlxu].has-cover{grid-template-columns:minmax(0,1fr);gap:24px}}.tabs[data-astro-cid-nlp2py4v]{box-shadow:inset 0 -1px 0 var(--color-border);scrollbar-width:thin;margin:40px 0 36px;overflow:auto hidden}ul[data-astro-cid-nlp2py4v]{gap:30px;margin:0;padding:0;list-style:none;display:flex}a[data-astro-cid-nlp2py4v]{white-space:nowrap;color:var(--color-text-secondary);border-bottom:2px solid #0000;align-items:baseline;gap:6px;padding:10px 0;font-size:16px;font-weight:500;display:inline-flex}a[data-astro-cid-nlp2py4v]:hover{color:var(--color-text-primary)}a[data-astro-cid-nlp2py4v].active{border-bottom-color:var(--color-accent);color:var(--color-accent);font-weight:650}.count[data-astro-cid-nlp2py4v]{font:var(--text-meta);color:var(--color-text-secondary);font-variant-numeric:tabular-nums}@media (width<=520px){ul[data-astro-cid-nlp2py4v]{gap:20px}}.detailgrid[data-astro-cid-s35pujdj]{grid-template-columns:minmax(0,1fr) 290px;gap:64px;display:grid}.aside[data-astro-cid-s35pujdj] .toc{margin-bottom:28px}@media (width<=800px){.detailgrid[data-astro-cid-s35pujdj]{grid-template-columns:minmax(0,1fr);gap:32px}.aside[data-astro-cid-s35pujdj] .toc{display:none}}
+.figure[data-astro-cid-cnaiztja]{margin:24px 0}.frame[data-astro-cid-cnaiztja]{background:var(--color-figure-ground);border:1px solid var(--color-border);border-radius:var(--radius);padding:14px}.frame[data-astro-cid-cnaiztja] img{width:100%;height:auto;display:block}figcaption[data-astro-cid-cnaiztja]{font:var(--text-caption);color:var(--color-text-secondary);margin-top:10px}.credit[data-astro-cid-cnaiztja]{overflow-wrap:anywhere;font-size:13.5px}
+</style></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header" data-astro-cid-bi27l4kv><div class="nav" data-astro-cid-bi27l4kv><a class="brand" href="/" aria-label="Doğa Oytaç, home" data-astro-cid-bi27l4kv><!-- Biology → computation → intelligence, as in the home-page drawing: three organic fibres (green) straighten
+           into circuit traces with 45° turns (blue) and converge on one output neuron. --><svg class="mark" viewBox="0 0 32 32" width="37" height="37" aria-hidden="true" focusable="false" data-astro-cid-bi27l4kv><!-- Green fades into blue where the fibres become traces. --><defs data-astro-cid-bi27l4kv><linearGradient id="mark-fade" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="23" y2="0" data-astro-cid-bi27l4kv><stop offset="0.3" style="stop-color: var(--logo-organic)" data-astro-cid-bi27l4kv></stop><stop offset="0.7" style="stop-color: var(--logo-circuit)" data-astro-cid-bi27l4kv></stop></linearGradient></defs><path class="roots" d="M3 6.5C8.5 6.5 10 12 13 12M3 16C6 15 9 16.6 13 16M3 25.5C8.5 25.5 10 20 13 20" data-astro-cid-bi27l4kv></path><path class="circuit" d="M13 12H16L20 16M13 16H20M13 20H16L20 16M20 16H23" data-astro-cid-bi27l4kv></path><circle class="node" cx="26" cy="16" r="2.9" data-astro-cid-bi27l4kv></circle></svg><span data-astro-cid-bi27l4kv>Doğa Oytaç</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden data-astro-cid-bi27l4kv><span class="bars" aria-hidden="true" data-astro-cid-bi27l4kv><span data-astro-cid-bi27l4kv></span><span data-astro-cid-bi27l4kv></span><span data-astro-cid-bi27l4kv></span></span></button><nav id="site-nav" aria-label="Main" data-astro-cid-bi27l4kv><ul data-astro-cid-bi27l4kv><li data-astro-cid-bi27l4kv><a href="/" data-astro-cid-bi27l4kv>Home</a></li><li data-astro-cid-bi27l4kv><a href="/projects/" class="active" aria-current="page" data-astro-cid-bi27l4kv>Projects</a></li><li data-astro-cid-bi27l4kv><a href="/writing/" data-astro-cid-bi27l4kv>Writing</a></li><li data-astro-cid-bi27l4kv><a href="/research/" data-astro-cid-bi27l4kv>Research</a></li><li data-astro-cid-bi27l4kv><a href="/about/" data-astro-cid-bi27l4kv>About</a></li></ul></nav><div class="tools" data-astro-cid-bi27l4kv><!-- Shows the theme it switches to: a sun in the dark theme, a moon in the light theme. --><button class="button theme-toggle" type="button" aria-label="Switch to dark theme" hidden data-astro-cid-7sxyt6bk><svg class="icon sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" data-astro-cid-7sxyt6bk><circle cx="12" cy="12" r="4.2" data-astro-cid-7sxyt6bk></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55" data-astro-cid-7sxyt6bk></path></svg><svg class="icon moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" data-astro-cid-7sxyt6bk><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z" data-astro-cid-7sxyt6bk></path></svg></button><script type="module">var e=document.documentElement,t=matchMedia(`(prefers-color-scheme: dark)`),n=()=>{try{return localStorage.getItem(`theme`)}catch{return null}};function r(t){let n=e.dataset.theme===`dark`?`light`:`dark`;t.setAttribute(`aria-label`,`Switch to ${n} theme`),t.title=n===`dark`?`Dark theme`:`Light theme`}for(let i of document.querySelectorAll(`.theme-toggle`))i.hidden=!1,r(i),i.addEventListener(`click`,()=>{let t=e.dataset.theme===`dark`?`light`:`dark`;e.dataset.theme=t;try{localStorage.setItem(`theme`,t)}catch{}r(i)}),t.addEventListener(`change`,t=>{n()||(e.dataset.theme=t.matches?`dark`:`light`,r(i))});</script><a class="button github" href="https://github.com/Doga0" rel="me noopener" data-astro-cid-bi27l4kv>GitHub <span aria-hidden="true" data-astro-cid-bi27l4kv>↗</span></a></div></div></header><script type="module">var e=document.querySelector(`.menu-button`),t=document.getElementById(`site-nav`);if(e&&t){e.hidden=!1,t.classList.add(`collapsible`);let n=n=>{e.setAttribute(`aria-expanded`,String(n)),t.classList.toggle(`open`,n),e.setAttribute(`aria-label`,n?`Close menu`:`Open menu`)};e.addEventListener(`click`,()=>n(e.getAttribute(`aria-expanded`)!==`true`)),document.addEventListener(`pointerdown`,r=>{let i=r.target;t.classList.contains(`open`)&&!t.contains(i)&&!e.contains(i)&&n(!1)}),document.addEventListener(`keydown`,r=>{r.key===`Escape`&&t.classList.contains(`open`)&&(n(!1),e.focus())}),matchMedia(`(min-width: 901px)`).addEventListener(`change`,e=>e.matches&&n(!1))}</script><main id="main" tabindex="-1"><nav class="crumb" aria-label="Breadcrumb" data-astro-cid-y2xjb3f2><ol data-astro-cid-y2xjb3f2><li data-astro-cid-y2xjb3f2><a href="/projects/" data-astro-cid-y2xjb3f2>Projects</a></li><li data-astro-cid-y2xjb3f2><span aria-current="page" data-astro-cid-y2xjb3f2>crc-jepa</span></li></ol></nav><div class="detailhead" data-astro-cid-6tsnvlxu><div data-astro-cid-6tsnvlxu><h1 data-astro-cid-6tsnvlxu>crc-jepa</h1><p class="lede" data-astro-cid-6tsnvlxu>Can AI learn to read cancer tissue without being told what it is looking at? A fair, side-by-side test of models that teach themselves from microscope images against conventionally trained ones.</p><div class="actions" data-astro-cid-6tsnvlxu><a class="button primary" href="https://github.com/Doga0/crc-jepa" data-astro-cid-6tsnvlxu>View repository <span aria-hidden="true" data-astro-cid-6tsnvlxu>↗</span></a></div></div></div><nav class="tabs" aria-label="Project sections" data-astro-cid-nlp2py4v><ul data-astro-cid-nlp2py4v><li data-astro-cid-nlp2py4v><a href="/projects/crc-jepa/" class="active" aria-current="page" data-astro-cid-nlp2py4v>Overview</a></li><li data-astro-cid-nlp2py4v><a href="/projects/crc-jepa/blog/" data-astro-cid-nlp2py4v>Journal<span class="count" data-astro-cid-nlp2py4v>0</span></a></li></ul></nav><div class="detailgrid" data-astro-cid-s35pujdj><div class="prose" data-astro-cid-s35pujdj><h2 id="overview">Overview</h2>
+<p>crc-jepa is the code for a controlled comparison of two self-supervised Vision Transformer methods, <strong>I-JEPA</strong> and
+<strong>DINO</strong>, against two fully supervised baselines, <strong>ResNet50</strong> and a supervised <strong>ViT-B/16</strong>, on patch-level
+colorectal histopathology classification. All models share the same data split, preprocessing and evaluation protocol.</p>
+<h2 id="experimental-design">Experimental design</h2>
+<ul>
+<li><strong>Training and validation:</strong> NCT-CRC-HE-100K — 100,000 H&amp;E patches (224 × 224 px, 9 tissue classes), split into
+90,000 training and 10,000 validation images with a fixed seed.</li>
+<li><strong>External test:</strong> CRC-VAL-HE-7K — 7,180 patches from 50 patients not present in NCT-CRC-HE-100K.</li>
+<li><strong>Metrics:</strong> accuracy, macro precision, macro recall, macro F1 and balanced accuracy.</li>
+<li><strong>Classes:</strong> adipose, background, debris, lymphocytes, mucus, smooth muscle, normal colon mucosa,
+cancer-associated stroma and colorectal adenocarcinoma epithelium.</li>
+</ul>
+<p>Self-supervised encoders are evaluated both as frozen features (linear probe) and after fine-tuning. Datasets are
+loaded from the Hugging Face Hub at a pinned revision, and <code>scripts/reproduce.sh</code> runs the full pipeline.</p>
+<h2 id="results">Results</h2>
+<p>All test numbers are on the external CRC-VAL-HE-7K set, as reported in the repository.</p>
+<h3 id="linear-probe-frozen-encoder">Linear probe (frozen encoder)</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Accuracy</th>
+<th>Macro F1</th>
+<th>Macro precision</th>
+<th>Macro recall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-JEPA</td>
+<td>0.772</td>
+<td>0.727</td>
+<td>0.739</td>
+<td>0.732</td>
+</tr>
+<tr>
+<td>DINO</td>
+<td><strong>0.799</strong></td>
+<td><strong>0.768</strong></td>
+<td><strong>0.797</strong></td>
+<td><strong>0.784</strong></td>
+</tr>
+</tbody>
+</table>
+<figure class="figure" data-astro-cid-cnaiztja><div class="frame" data-astro-cid-cnaiztja><img src="/_astro/linear_probe_confusion_matrices.hAMbYxXc_2p2SqC.webp" srcset="/_astro/linear_probe_confusion_matrices.hAMbYxXc_ZJ2zef.webp 380w, /_astro/linear_probe_confusion_matrices.hAMbYxXc_w9se5.webp 760w, /_astro/linear_probe_confusion_matrices.hAMbYxXc_Z1hCuV4.webp 1520w" alt="Two confusion matrices over the nine tissue classes for linear probes on I-JEPA and DINO features, evaluated on CRC-VAL-HE-7K." sizes="(max-width: 800px) 100vw, 760px" loading="lazy" data-astro-cid-cnaiztja="true" decoding="async" width="1675" height="750"></div><figcaption data-astro-cid-cnaiztja>Linear-probe confusion matrices of I-JEPA and DINO on CRC-VAL-HE-7K.<span class="credit" data-astro-cid-cnaiztja> Source: Doga0/crc-jepa, docs/figures/linear_probe_confusion_matrices.png</span></figcaption></figure>
+<h3 id="fine-tuning-and-supervised-baselines-external-test">Fine-tuning and supervised baselines (external test)</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Accuracy</th>
+<th>Macro precision</th>
+<th>Macro recall</th>
+<th>Macro F1</th>
+<th>Balanced acc.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-JEPA</td>
+<td>0.8120</td>
+<td>0.7920</td>
+<td>0.7997</td>
+<td>0.7810</td>
+<td>0.7997</td>
+</tr>
+<tr>
+<td>DINO</td>
+<td>0.8213</td>
+<td><strong>0.8121</strong></td>
+<td><strong>0.8189</strong></td>
+<td><strong>0.8004</strong></td>
+<td><strong>0.8189</strong></td>
+</tr>
+<tr>
+<td>ResNet50</td>
+<td>0.8249</td>
+<td>0.7972</td>
+<td>0.8039</td>
+<td>0.7931</td>
+<td>0.8039</td>
+</tr>
+<tr>
+<td>ViT-B/16</td>
+<td><strong>0.8263</strong></td>
+<td>0.8047</td>
+<td>0.8155</td>
+<td>0.7983</td>
+<td>0.8155</td>
+</tr>
+</tbody>
+</table>
+<h2 id="findings">Findings</h2>
+<ul>
+<li>With frozen encoders, DINO features are more linearly separable than I-JEPA features.</li>
+<li>After fine-tuning, the supervised ViT has the highest external accuracy, while DINO gives the best class-balanced
+performance (macro F1 and balanced accuracy).</li>
+<li>Internal validation overestimates generalisation: every model reaches 0.98–1.00 on the NCT validation split but
+only 0.81–0.83 accuracy on CRC-VAL-HE-7K.</li>
+<li>No single model is best for every class.</li>
+</ul>
+<p>The repository’s <code>docs/</code> folder documents the methods, hyperparameters, reproducibility measures and known
+differences between the report text and the committed configurations. The I-JEPA and DINO model code is adapted
+from Meta’s official implementations.</p></div><aside class="aside" aria-label="Project information" data-astro-cid-s35pujdj><nav class="toc" aria-label="On this page" data-astro-cid-y2enqxn2><h2 data-astro-cid-y2enqxn2>On this page</h2><ol data-astro-cid-y2enqxn2><li class="d2" data-astro-cid-y2enqxn2><a href="#overview" data-astro-cid-y2enqxn2>Overview</a></li><li class="d2" data-astro-cid-y2enqxn2><a href="#experimental-design" data-astro-cid-y2enqxn2>Experimental design</a></li><li class="d2" data-astro-cid-y2enqxn2><a href="#results" data-astro-cid-y2enqxn2>Results</a></li><li class="d3" data-astro-cid-y2enqxn2><a href="#linear-probe-frozen-encoder" data-astro-cid-y2enqxn2>Linear probe (frozen encoder)</a></li><li class="d3" data-astro-cid-y2enqxn2><a href="#fine-tuning-and-supervised-baselines-external-test" data-astro-cid-y2enqxn2>Fine-tuning and supervised baselines (external test)</a></li><li class="d2" data-astro-cid-y2enqxn2><a href="#findings" data-astro-cid-y2enqxn2>Findings</a></li></ol></nav><h2>Project details</h2><dl class="facts"><div><dt>Category</dt><dd>Representation Learning</dd></div><div><dt>Train / val</dt><dd>NCT-CRC-HE-100K</dd></div><div><dt>External test</dt><dd>CRC-VAL-HE-7K</dd></div><div><dt>Classes</dt><dd>9 tissue types</dd></div><div><dt>Language</dt><dd>Python</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Last push</dt><dd>30 Nov 2026</dd></div><div><dt>Articles</dt><dd>0</dd></div></dl><h2>Methods &amp; tools</h2><ul class="tags"><li class="tag">I-JEPA</li><li class="tag">DINO</li><li class="tag">ResNet50</li><li class="tag">ViT-B/16</li><li class="tag">Linear probing</li><li class="tag">Fine-tuning</li><li class="tag">Hugging Face Datasets</li></ul><h2>Resources</h2><ul class="aside-links"><li><a href="https://github.com/Doga0/crc-jepa">Doga0/crc-jepa <span aria-hidden="true">↗</span></a></li><li><a href="/projects/crc-jepa/blog/">Project journal →</a></li><li><a href="/projects/">All projects →</a></li></ul></aside></div></main><footer class="site-footer" data-astro-cid-ubon47vl><div class="inner" data-astro-cid-ubon47vl><span data-astro-cid-ubon47vl>© 2026 Doğa Oytaç</span><span data-astro-cid-ubon47vl>Research &amp; Engineering · <a href="https://github.com/Doga0" rel="me noopener" data-astro-cid-ubon47vl>GitHub <span aria-hidden="true" data-astro-cid-ubon47vl>↗</span></a></span></div></footer></body></html>

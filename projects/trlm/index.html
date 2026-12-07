@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TRLM · Doğa Oytaç</title><meta name="description" content="TRLM (Tiny Recursive Language Model) reuses a shared Transformer block over R latent refinement steps and decodes all masked answer tokens in one parallel pass. Published at the BabyLM Workshop @ EMNLP 2026."><link rel="canonical" href="https://doga0.github.io/projects/trlm/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/sitemap-index.xml"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f5f1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141819" media="(prefers-color-scheme: dark)"><meta property="og:type" content="website"><meta property="og:site_name" content="Doğa Oytaç"><meta property="og:title" content="TRLM"><meta property="og:description" content="TRLM (Tiny Recursive Language Model) reuses a shared Transformer block over R latent refinement steps and decodes all masked answer tokens in one parallel pass. Published at the BabyLM Workshop @ EMNLP 2026."><meta property="og:url" content="https://doga0.github.io/projects/trlm/"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="TRLM"><meta name="twitter:description" content="TRLM (Tiny Recursive Language Model) reuses a shared Transformer block over R latent refinement steps and decodes all masked answer tokens in one parallel pass. Published at the BabyLM Workshop @ EMNLP 2026."><meta name="generator" content="Astro v7.4.14"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"TRLM","description":"TRLM (Tiny Recursive Language Model) reuses a shared Transformer block over R latent refinement steps and decodes all masked answer tokens in one parallel pass. Published at the BabyLM Workshop @ EMNLP 2026.","codeRepository":"https://github.com/Doga0/TRLM","programmingLanguage":"Python","license":"https://spdx.org/licenses/Apache-2.0.html","author":{"@type":"Person","name":"Doğa Oytaç","url":"https://doga0.github.io"},"url":"https://doga0.github.io/projects/trlm/","keywords":"non-autoregressive, recursive transformers, masked LM, test-time compute"}</script><!-- Runs before first paint so the stored or OS theme applies without a flash. --><script>
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem('theme'); } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.DsF3fh2a.css"><style>.crumb[data-astro-cid-y2xjb3f2]{color:var(--color-text-secondary);margin-bottom:24px;font-size:14px}ol[data-astro-cid-y2xjb3f2]{flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none;display:flex}li[data-astro-cid-y2xjb3f2]+li[data-astro-cid-y2xjb3f2]:before{content:"/";color:var(--color-border);margin-right:4px}a[data-astro-cid-y2xjb3f2]:hover{color:var(--color-accent)}[data-astro-cid-y2xjb3f2][aria-current]{color:var(--color-text-primary);overflow-wrap:anywhere}ol[data-astro-cid-y2enqxn2]{margin:0;padding:0;list-style:none}a[data-astro-cid-y2enqxn2]{color:var(--color-text-secondary);padding:4px 0;font-size:15px;line-height:1.45;display:block}a[data-astro-cid-y2enqxn2]:hover{color:var(--color-accent)}.d3[data-astro-cid-y2enqxn2] a[data-astro-cid-y2enqxn2]{padding-left:14px;font-size:14px}
+.related[data-astro-cid-hwupo2ag]{border-top:1px solid var(--color-border);margin-top:44px;padding-top:28px}.related[data-astro-cid-hwupo2ag] h2[data-astro-cid-hwupo2ag]{margin:0 0 18px}.relation[data-astro-cid-hwupo2ag]+.relation[data-astro-cid-hwupo2ag]{margin-top:28px}.pipeline[data-astro-cid-hwupo2ag]{flex-direction:column;align-items:flex-start;margin:12px 0 14px;display:flex}.node[data-astro-cid-hwupo2ag]{border:1px solid var(--color-border);background:var(--color-surface);border-radius:var(--radius);min-width:280px;max-width:100%;transition:border-color var(--transition);color:inherit;flex-direction:column;gap:2px;padding:10px 14px;text-decoration:none;display:flex}a[data-astro-cid-hwupo2ag].node:hover{border-color:var(--color-accent)}.node[data-astro-cid-hwupo2ag].current{border-color:var(--color-text-primary)}.node-meta[data-astro-cid-hwupo2ag]{font:var(--text-label);color:var(--color-text-secondary);font-size:13px}.node-title[data-astro-cid-hwupo2ag]{overflow-wrap:anywhere;font-size:17px;font-weight:620}.edge[data-astro-cid-hwupo2ag]{border-left:1px solid var(--color-diagram);min-height:42px;margin-left:24px;padding:10px 0 14px 20px;position:relative}.edge[data-astro-cid-hwupo2ag]:after{content:"";border:4.5px solid #0000;border-top:7px solid var(--color-diagram);border-bottom:0;position:absolute;bottom:0;left:-5px}.edge-label[data-astro-cid-hwupo2ag]{font:var(--text-meta);color:var(--color-text-secondary)}.related[data-astro-cid-hwupo2ag] .smalllink[data-astro-cid-hwupo2ag]{text-decoration:none}.related[data-astro-cid-hwupo2ag] .smalllink[data-astro-cid-hwupo2ag]:hover{text-decoration:underline}.relation[data-astro-cid-hwupo2ag] p[data-astro-cid-hwupo2ag]{color:var(--color-text-primary);margin:0 0 6px;font-size:17px}
+.entry[data-astro-cid-5n7e6cpn]{border-top:1px solid var(--color-border);grid-template-columns:130px minmax(0,1fr);gap:16px;padding:20px 0;display:grid;position:relative}h3[data-astro-cid-5n7e6cpn]{font-size:19px}h3[data-astro-cid-5n7e6cpn] a[data-astro-cid-5n7e6cpn]:after{content:"";position:absolute;inset:0}.entry[data-astro-cid-5n7e6cpn]:hover h3[data-astro-cid-5n7e6cpn],.entry[data-astro-cid-5n7e6cpn]:focus-within h3[data-astro-cid-5n7e6cpn]{color:var(--color-accent)}p[data-astro-cid-5n7e6cpn]{margin-top:4px;font-size:15.5px}.sub[data-astro-cid-5n7e6cpn]{margin-top:6px}@media (width<=520px){.entry[data-astro-cid-5n7e6cpn]{grid-template-columns:minmax(0,1fr);gap:4px}}.list[data-astro-cid-dk32kfaq]{border-bottom:1px solid var(--color-border)}
+.detailhead[data-astro-cid-6tsnvlxu]{grid-template-columns:minmax(0,1fr);align-items:center;gap:38px;display:grid}.detailhead[data-astro-cid-6tsnvlxu].has-cover{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}h1[data-astro-cid-6tsnvlxu]{overflow-wrap:anywhere;margin:0 0 14px;font-size:clamp(38px,5vw,64px)}.lede[data-astro-cid-6tsnvlxu]{max-width:720px;font-size:20px;line-height:1.6}.detailhead[data-astro-cid-6tsnvlxu] .figure{margin:0}@media (width<=800px){.detailhead[data-astro-cid-6tsnvlxu].has-cover{grid-template-columns:minmax(0,1fr);gap:24px}}.tabs[data-astro-cid-nlp2py4v]{box-shadow:inset 0 -1px 0 var(--color-border);scrollbar-width:thin;margin:40px 0 36px;overflow:auto hidden}ul[data-astro-cid-nlp2py4v]{gap:30px;margin:0;padding:0;list-style:none;display:flex}a[data-astro-cid-nlp2py4v]{white-space:nowrap;color:var(--color-text-secondary);border-bottom:2px solid #0000;align-items:baseline;gap:6px;padding:10px 0;font-size:16px;font-weight:500;display:inline-flex}a[data-astro-cid-nlp2py4v]:hover{color:var(--color-text-primary)}a[data-astro-cid-nlp2py4v].active{border-bottom-color:var(--color-accent);color:var(--color-accent);font-weight:650}.count[data-astro-cid-nlp2py4v]{font:var(--text-meta);color:var(--color-text-secondary);font-variant-numeric:tabular-nums}@media (width<=520px){ul[data-astro-cid-nlp2py4v]{gap:20px}}.detailgrid[data-astro-cid-s35pujdj]{grid-template-columns:minmax(0,1fr) 290px;gap:64px;display:grid}.aside[data-astro-cid-s35pujdj] .toc{margin-bottom:28px}@media (width<=800px){.detailgrid[data-astro-cid-s35pujdj]{grid-template-columns:minmax(0,1fr);gap:32px}.aside[data-astro-cid-s35pujdj] .toc{display:none}}
+.figure[data-astro-cid-cnaiztja]{margin:24px 0}.frame[data-astro-cid-cnaiztja]{background:var(--color-figure-ground);border:1px solid var(--color-border);border-radius:var(--radius);padding:14px}.frame[data-astro-cid-cnaiztja] img{width:100%;height:auto;display:block}figcaption[data-astro-cid-cnaiztja]{font:var(--text-caption);color:var(--color-text-secondary);margin-top:10px}.credit[data-astro-cid-cnaiztja]{overflow-wrap:anywhere;font-size:13.5px}
+</style></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header" data-astro-cid-bi27l4kv><div class="nav" data-astro-cid-bi27l4kv><a class="brand" href="/" aria-label="Doğa Oytaç, home" data-astro-cid-bi27l4kv><!-- Biology → computation → intelligence, as in the home-page drawing: three organic fibres (green) straighten
+           into circuit traces with 45° turns (blue) and converge on one output neuron. --><svg class="mark" viewBox="0 0 32 32" width="37" height="37" aria-hidden="true" focusable="false" data-astro-cid-bi27l4kv><!-- Green fades into blue where the fibres become traces. --><defs data-astro-cid-bi27l4kv><linearGradient id="mark-fade" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="23" y2="0" data-astro-cid-bi27l4kv><stop offset="0.3" style="stop-color: var(--logo-organic)" data-astro-cid-bi27l4kv></stop><stop offset="0.7" style="stop-color: var(--logo-circuit)" data-astro-cid-bi27l4kv></stop></linearGradient></defs><path class="roots" d="M3 6.5C8.5 6.5 10 12 13 12M3 16C6 15 9 16.6 13 16M3 25.5C8.5 25.5 10 20 13 20" data-astro-cid-bi27l4kv></path><path class="circuit" d="M13 12H16L20 16M13 16H20M13 20H16L20 16M20 16H23" data-astro-cid-bi27l4kv></path><circle class="node" cx="26" cy="16" r="2.9" data-astro-cid-bi27l4kv></circle></svg><span data-astro-cid-bi27l4kv>Doğa Oytaç</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden data-astro-cid-bi27l4kv><span class="bars" aria-hidden="true" data-astro-cid-bi27l4kv><span data-astro-cid-bi27l4kv></span><span data-astro-cid-bi27l4kv></span><span data-astro-cid-bi27l4kv></span></span></button><nav id="site-nav" aria-label="Main" data-astro-cid-bi27l4kv><ul data-astro-cid-bi27l4kv><li data-astro-cid-bi27l4kv><a href="/" data-astro-cid-bi27l4kv>Home</a></li><li data-astro-cid-bi27l4kv><a href="/projects/" class="active" aria-current="page" data-astro-cid-bi27l4kv>Projects</a></li><li data-astro-cid-bi27l4kv><a href="/writing/" data-astro-cid-bi27l4kv>Writing</a></li><li data-astro-cid-bi27l4kv><a href="/research/" data-astro-cid-bi27l4kv>Research</a></li><li data-astro-cid-bi27l4kv><a href="/about/" data-astro-cid-bi27l4kv>About</a></li></ul></nav><div class="tools" data-astro-cid-bi27l4kv><!-- Shows the theme it switches to: a sun in the dark theme, a moon in the light theme. --><button class="button theme-toggle" type="button" aria-label="Switch to dark theme" hidden data-astro-cid-7sxyt6bk><svg class="icon sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" data-astro-cid-7sxyt6bk><circle cx="12" cy="12" r="4.2" data-astro-cid-7sxyt6bk></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55" data-astro-cid-7sxyt6bk></path></svg><svg class="icon moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" data-astro-cid-7sxyt6bk><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z" data-astro-cid-7sxyt6bk></path></svg></button><script type="module">var e=document.documentElement,t=matchMedia(`(prefers-color-scheme: dark)`),n=()=>{try{return localStorage.getItem(`theme`)}catch{return null}};function r(t){let n=e.dataset.theme===`dark`?`light`:`dark`;t.setAttribute(`aria-label`,`Switch to ${n} theme`),t.title=n===`dark`?`Dark theme`:`Light theme`}for(let i of document.querySelectorAll(`.theme-toggle`))i.hidden=!1,r(i),i.addEventListener(`click`,()=>{let t=e.dataset.theme===`dark`?`light`:`dark`;e.dataset.theme=t;try{localStorage.setItem(`theme`,t)}catch{}r(i)}),t.addEventListener(`change`,t=>{n()||(e.dataset.theme=t.matches?`dark`:`light`,r(i))});</script><a class="button github" href="https://github.com/Doga0" rel="me noopener" data-astro-cid-bi27l4kv>GitHub <span aria-hidden="true" data-astro-cid-bi27l4kv>↗</span></a></div></div></header><script type="module">var e=document.querySelector(`.menu-button`),t=document.getElementById(`site-nav`);if(e&&t){e.hidden=!1,t.classList.add(`collapsible`);let n=n=>{e.setAttribute(`aria-expanded`,String(n)),t.classList.toggle(`open`,n),e.setAttribute(`aria-label`,n?`Close menu`:`Open menu`)};e.addEventListener(`click`,()=>n(e.getAttribute(`aria-expanded`)!==`true`)),document.addEventListener(`pointerdown`,r=>{let i=r.target;t.classList.contains(`open`)&&!t.contains(i)&&!e.contains(i)&&n(!1)}),document.addEventListener(`keydown`,r=>{r.key===`Escape`&&t.classList.contains(`open`)&&(n(!1),e.focus())}),matchMedia(`(min-width: 901px)`).addEventListener(`change`,e=>e.matches&&n(!1))}</script><main id="main" tabindex="-1"><nav class="crumb" aria-label="Breadcrumb" data-astro-cid-y2xjb3f2><ol data-astro-cid-y2xjb3f2><li data-astro-cid-y2xjb3f2><a href="/projects/" data-astro-cid-y2xjb3f2>Projects</a></li><li data-astro-cid-y2xjb3f2><span aria-current="page" data-astro-cid-y2xjb3f2>TRLM</span></li></ol></nav><div class="detailhead" data-astro-cid-6tsnvlxu><div data-astro-cid-6tsnvlxu><h1 data-astro-cid-6tsnvlxu>TRLM</h1><p class="lede" data-astro-cid-6tsnvlxu>A small language model that thinks by repetition: instead of stacking many layers, it reuses one block again and again to refine its answer, then writes all missing words at once. Published at BabyLM @ EMNLP 2026.</p><div class="actions" data-astro-cid-6tsnvlxu><a class="button primary" href="https://github.com/Doga0/TRLM" data-astro-cid-6tsnvlxu>View repository <span aria-hidden="true" data-astro-cid-6tsnvlxu>↗</span></a><a class="button" href="https://aclanthology.org/2026.babylm-main.29.pdf" data-astro-cid-6tsnvlxu>Paper (PDF) <span aria-hidden="true" data-astro-cid-6tsnvlxu>↗</span></a></div></div></div><nav class="tabs" aria-label="Project sections" data-astro-cid-nlp2py4v><ul data-astro-cid-nlp2py4v><li data-astro-cid-nlp2py4v><a href="/projects/trlm/" class="active" aria-current="page" data-astro-cid-nlp2py4v>Overview</a></li><li data-astro-cid-nlp2py4v><a href="/projects/trlm/blog/" data-astro-cid-nlp2py4v>Journal<span class="count" data-astro-cid-nlp2py4v>0</span></a></li></ul></nav><div class="detailgrid" data-astro-cid-s35pujdj><div class="prose" data-astro-cid-s35pujdj><h2 id="overview">Overview</h2>
+<p>TRLM (<em>Tiny Recursive Language Model</em>) is a small masked, non-autoregressive language model. Instead of stacking
+more layers, it gains effective depth by <strong>reusing the same Transformer block recursively</strong>. More recursion steps
+mean more computation at inference time with no additional parameters, so the number of steps <code>R</code> becomes a direct
+test-time compute setting.</p>
+<p>The paper, <em>Shared-Weight Recursive Reasoning for Non-Autoregressive Language Generation</em>, was published at the
+<strong>BabyLM Workshop @ EMNLP 2026</strong> (<a href="https://aclanthology.org/2026.babylm-main.29.pdf">PDF on the ACL Anthology</a>).</p>
+<h2 id="problem">Problem</h2>
+<p>Large language models reason well but need many parameters and much memory, which limits their use in
+resource-constrained settings. Autoregressive chain-of-thought generation is also brittle: an early incorrect token
+can derail the rest of the sequence. TRLM asks whether a compact model can increase its effective reasoning depth by
+reusing one computation module, trading inference-time computation for depth while keeping the parameter count fixed.</p>
+<h2 id="method">Method</h2>
+<figure class="figure" data-astro-cid-cnaiztja><div class="frame" data-astro-cid-cnaiztja><img src="/_astro/trlm_architecture.v7xx16ar_Z2qBWeC.webp" srcset="/_astro/trlm_architecture.v7xx16ar_ezApy.webp 380w, /_astro/trlm_architecture.v7xx16ar_Z24W1CI.webp 760w, /_astro/trlm_architecture.v7xx16ar_Z1VY4gR.webp 1520w" alt="TRLM architecture: masked input is embedded into input, answer and reasoning states; a recursive core of state combination, a shared Transformer block and a reasoning-state update refines them from t = 0 to T − 1, after which the answer state is refined and projected to outputs." sizes="(max-width: 800px) 100vw, 760px" loading="lazy" data-astro-cid-cnaiztja="true" decoding="async" width="2410" height="1261"></div><figcaption data-astro-cid-cnaiztja>TRLM architecture: one shared Transformer block is applied for T recursive steps.<span class="credit" data-astro-cid-cnaiztja> Source: Doga0/TRLM, paper/trlm_architecture.png</span></figcaption></figure>
+<ul>
+<li><strong>Recursive latent reasoning.</strong> The model keeps three states: the input embedding <code>x</code>, an answer state <code>y</code> and a
+latent reasoning state <code>z</code>. A shared Transformer module refines <code>z</code> over <code>R</code> steps, and the answer is predicted
+from the final state.</li>
+<li><strong>Trajectory conditioning.</strong> Each recursive step is conditioned on its normalised trajectory time <code>t</code> and step size
+<code>Δt</code> through adaptive layer normalisation, so the same weights can behave differently early and late in refinement.</li>
+<li><strong>Long–short trajectory training.</strong> Each batch is run with a long (teacher) and a short (student) recursion
+schedule. Both receive an answer-prediction loss, and a consistency loss pulls the short trajectory’s
+representation towards the long one’s.</li>
+<li><strong>Single-pass parallel decoding.</strong> At inference the prompt stays visible, the answer span is filled with <code>[MASK]</code>
+tokens and every masked token is predicted in one parallel pass after <code>R</code> latent refinement steps.</li>
+</ul>
+<figure class="figure" data-astro-cid-cnaiztja><div class="frame" data-astro-cid-cnaiztja><img src="/_astro/trajectory_cond.CTQ9S2Ek_Z1nMnPH.webp" srcset="/_astro/trajectory_cond.CTQ9S2Ek_Z20DreJ.webp 380w, /_astro/trajectory_cond.CTQ9S2Ek_Z1Nrxiw.webp 760w, /_astro/trajectory_cond.CTQ9S2Ek_2aItbn.webp 1520w" alt="Long–short trajectory training: the masked input passes through TRLM along a long and a short trajectory, each producing an answer with its own loss, with a consistency term between the short and long answers." sizes="(max-width: 800px) 100vw, 760px" loading="lazy" data-astro-cid-cnaiztja="true" decoding="async" width="1672" height="941"></div><figcaption data-astro-cid-cnaiztja>Long–short trajectory training with a consistency term between the two schedules.<span class="credit" data-astro-cid-cnaiztja> Source: Doga0/TRLM, paper/trajectory_cond.png</span></figcaption></figure>
+<h2 id="results">Results</h2>
+<p>All models have ~75M parameters and were trained from scratch on the same ~1B-token OpenWebText + FineWeb-Edu
+mixture with the same tokenizer, then fine-tuned on GSM8K + SVAMP and scored by numeric exact match. Numbers are as
+reported in the repository README.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Params</th>
+<th>GSM8K</th>
+<th>SVAMP</th>
+<th>Avg. gen. time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-2-style</td>
+<td>73.5M</td>
+<td>2.58%</td>
+<td>7.33%</td>
+<td>21.15 ms</td>
+</tr>
+<tr>
+<td>Gemma-4-Text-style</td>
+<td>77.6M</td>
+<td><strong>2.88%</strong></td>
+<td>6.33%</td>
+<td>53.47 ms</td>
+</tr>
+<tr>
+<td>Mamba-2-style</td>
+<td>76.0M</td>
+<td>1.29%</td>
+<td>1.33%</td>
+<td>75.19 ms</td>
+</tr>
+<tr>
+<td>Diffusion-Gemma-style</td>
+<td>74.3M</td>
+<td>0.99%</td>
+<td>3.00%</td>
+<td>728.31 ms</td>
+</tr>
+<tr>
+<td>TRLM (r=1)</td>
+<td>74.5M</td>
+<td>2.73%</td>
+<td>8.33%</td>
+<td><strong>11.06 ms</strong></td>
+</tr>
+<tr>
+<td>TRLM (r=4)</td>
+<td>74.5M</td>
+<td>2.65%</td>
+<td><strong>9.00%</strong></td>
+<td>25.86 ms</td>
+</tr>
+<tr>
+<td>TRLM (r=8)</td>
+<td>74.5M</td>
+<td><strong>2.88%</strong></td>
+<td>8.00%</td>
+<td>46.21 ms</td>
+</tr>
+</tbody>
+</table>
+<p>TRLM matches the best observed GSM8K result (2.88% at eight steps) and gives the highest SVAMP point estimate in this
+controlled comparison (9.00% at four steps). Accuracy is <strong>not monotonic</strong> in recursion depth, which suggests the
+preferred number of steps depends on the task. Absolute accuracies are low for every model at this scale; the paper
+contains the full table and the trajectory-conditioning ablation.</p>
+<h2 id="implementation">Implementation</h2>
+<p>The repository contains the TRLM model with Triton kernels for RMSNorm, RoPE and SwiGLU, the pretraining trainer and
+losses, GSM8K/SVAMP fine-tuning for TRLM and all four baselines under the same prompts and metric, recursive masked
+generation, BabyLM export utilities and plotting scripts. It is licensed under Apache 2.0.</p></div><aside class="aside" aria-label="Project information" data-astro-cid-s35pujdj><nav class="toc" aria-label="On this page" data-astro-cid-y2enqxn2><h2 data-astro-cid-y2enqxn2>On this page</h2><ol data-astro-cid-y2enqxn2><li class="d2" data-astro-cid-y2enqxn2><a href="#overview" data-astro-cid-y2enqxn2>Overview</a></li><li class="d2" data-astro-cid-y2enqxn2><a href="#problem" data-astro-cid-y2enqxn2>Problem</a></li><li class="d2" data-astro-cid-y2enqxn2><a href="#method" data-astro-cid-y2enqxn2>Method</a></li><li class="d2" data-astro-cid-y2enqxn2><a href="#results" data-astro-cid-y2enqxn2>Results</a></li><li class="d2" data-astro-cid-y2enqxn2><a href="#implementation" data-astro-cid-y2enqxn2>Implementation</a></li></ol></nav><h2>Project details</h2><dl class="facts"><div><dt>Category</dt><dd>Language Models</dd></div><div><dt>Status</dt><dd>Published · BabyLM @ EMNLP 2026</dd></div><div><dt>Parameters</dt><dd>~75M (74.5M)</dd></div><div><dt>Pretraining data</dt><dd>~1B tokens</dd></div><div><dt>Language</dt><dd>Python</dd></div><div><dt>License</dt><dd>Apache-2.0</dd></div><div><dt>Last push</dt><dd>26 Oct 2026</dd></div><div><dt>Articles</dt><dd>0</dd></div></dl><h2>Methods &amp; tools</h2><ul class="tags"><li class="tag">Shared-weight recursion</li><li class="tag">Adaptive LayerNorm</li><li class="tag">Consistency loss</li><li class="tag">Triton kernels</li><li class="tag">GSM8K</li><li class="tag">SVAMP</li></ul><h2>Resources</h2><ul class="aside-links"><li><a href="https://github.com/Doga0/TRLM">Doga0/TRLM <span aria-hidden="true">↗</span></a></li><li><a href="https://aclanthology.org/2026.babylm-main.29.pdf">Paper (PDF) <span aria-hidden="true">↗</span></a></li><li><a href="/projects/trlm/blog/">Project journal →</a></li><li><a href="/projects/">All projects →</a></li></ul></aside></div></main><footer class="site-footer" data-astro-cid-ubon47vl><div class="inner" data-astro-cid-ubon47vl><span data-astro-cid-ubon47vl>© 2026 Doğa Oytaç</span><span data-astro-cid-ubon47vl>Research &amp; Engineering · <a href="https://github.com/Doga0" rel="me noopener" data-astro-cid-ubon47vl>GitHub <span aria-hidden="true" data-astro-cid-ubon47vl>↗</span></a></span></div></footer></body></html>
